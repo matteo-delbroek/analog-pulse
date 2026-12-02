@@ -1,6 +1,11 @@
-# AnalogPulse
+# AnalogPulse 🐱⏱️
 
-AnalogPulse is a cat-themed desktop monitor for my Ubuntu server. Instead of opening a web dashboard, it uses two physical MG90S servo needles to show CPU/GPU load and RAM usage over Wi-Fi, with a 0.96" OLED screen in the middle and a WS2812B LED strip behind the mouth slot.
+**AnalogPulse** is a cat-themed, ESP32-S3-powered analog desktop monitor featuring two physical servo-driven dial gauges, a central 0.96" OLED status display, and an addressable WS2812B LED status bar. Evolved from the initial **v1 (SnapDash / DeskPulse)** OLED & rotary dial prototype, **V2** connects over Wi-Fi to display real-time system metrics (such as CPU/GPU load and RAM usage) in a retro-style physical dashboard.
+
+## ✨ Project Versions & Evolution
+
+- **v1 (`v1/SnapDash.ino`):** Initial OLED & potentiometer prototype featuring a 128×64 I2C OLED UI with a weather status header and an analog-controlled 5–60 minute focus/study timer.
+- **V2 (`V2/firmware/main.ino`):** Full cat-themed desktop monitor with dual MG90S servo dial gauges (`0% – 100%`), a central 0.96" OLED readout, a WS2812B RGB status bar, and an onboard status/debugging LED.
 
 ## 3D Enclosure Design
 
@@ -32,10 +37,15 @@ The full parts list with SKUs, prices, and TinyTronics links is in [`BOM.csv`](B
 | Power | VCC / 5V | 5V |
 | Ground | GND | GND |
 
-## Repository Structure
+## 📁 Repository Structure
 
-- `v1/` - Initial OLED and potentiometer test code (`SnapDash.ino`)
-- `V2/firmware/` - Main ESP32-S3 code (`main.ino`)
-- `3D_disign/` - Autodesk Fusion files (`.f3d`, `.step`, `.stl`)
-- `images/` - Screenshots of the Fusion 3D model
-- `BOM.csv` - Parts list with prices and links
+```text
+analog-pulse/
+├── v1/
+│   └── SnapDash.ino        # Initial OLED & rotary potentiometer prototype
+├── V2/
+│   └── firmware/
+│       └── main.ino        # Main ESP32-S3 dual-servo, OLED & LED firmware
+├── 3D_disign/              # Autodesk Fusion 3D models (.step, .stl & .f3d enclosure, back cover & needles)
+├── BOM.md                  # Standalone Bill of Materials with TinyTronics links
+└── README.md               # Project documentation, BOM, and wiring diagram
